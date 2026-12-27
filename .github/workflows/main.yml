@@ -1,0 +1,17 @@
+name: Build Wii Homebrew
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkitppc:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compila boot.dol
+        run: make
+      - name: Carica boot.dol
+        uses: actions/upload-artifact@v4
+        with:
+          name: viva-i-videogiochi-wii
+          path: boot.dol
