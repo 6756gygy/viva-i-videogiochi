@@ -9,7 +9,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Compila boot.dol
-        run: make
+        run: |
+          /opt/devkitpro/devkitPPC/bin/powerpc-eabi-gcc -g -O2 -Wall -DGEKKO -mrvl -mcpu=750 -meabi -mhard-float -I/opt/devkitpro/libogc/include source/main.c -L/opt/devkitpro/libogc/lib/wii -lwiiuse -lbte -logc -lm -o boot.elf
+          /opt/devkitpro/tools/bin/elf2dol boot.elf boot.dol
       - name: Carica boot.dol
         uses: actions/upload-artifact@v4
         with:
